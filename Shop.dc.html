@@ -1837,7 +1837,7 @@
         </div>
 
         <div class="sr-buycol" style="min-width:0">
-          <p class="sr-hd-rate"><span class="sr-hd-stars" role="img" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span><a href="#reviews"><strong>5.0</strong> from 4 verified reviews</a></p>
+          <p class="sr-hd-rate"><span class="sr-hd-stars" role="img" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span><a href="#reviews"><strong>5.0</strong> from 3 verified reviews</a></p>
           <h1 class="sr-hd-h1"><span class="sr-hd-l1">Fine lines, dull tone,</span> rough texture? <span class="sr-hd-accent">Start with <span style="white-space:nowrap">su-ree.</span></span></h1>
           <p class="sr-hd-lede">PDRN and GHK-Cu, sealed one dose at a time. A capsule cream at night, a peptide serum in the morning. Changes in how skin looks can show within a few weeks.</p>
           <ul class="sr-hd-pills" role="list">
@@ -2380,7 +2380,7 @@
     </div>
 
     <div style="position:relative; z-index:2; margin:0 auto; width:100%; max-width:1180px; padding:0 24px 72px; box-sizing:border-box">
-      <div style="margin-top:28px; display:flex; justify-content:center; gap:10px"><button type="button" class="sr-rp-dot" onClick="{{ pick0 }}" aria-label="Show review from Danielle Ong" aria-current="{{ q0Aria }}" style="width: {{ d0W }}; background: {{ d0 }}"></button><button type="button" class="sr-rp-dot" onClick="{{ pick1 }}" aria-label="Show review from Mikaela Reyes" aria-current="{{ q1Aria }}" style="width: {{ d1W }}; background: {{ d1 }}"></button><button type="button" class="sr-rp-dot" onClick="{{ pick2 }}" aria-label="Show review from Patricia Lim" aria-current="{{ q2Aria }}" style="width: {{ d2W }}; background: {{ d2 }}"></button><button type="button" class="sr-rp-dot" onClick="{{ pick3 }}" aria-label="Show review from Joanna Cruz" aria-current="{{ q3Aria }}" style="width: {{ d3W }}; background: {{ d3 }}"></button></div>
+      <div style="margin-top:28px; display:flex; justify-content:center; gap:10px"><button type="button" class="sr-rp-dot" onClick="{{ pick0 }}" aria-label="Show review from Danielle Ong" aria-current="{{ q0Aria }}" style="width: {{ d0W }}; background: {{ d0 }}"></button><button type="button" class="sr-rp-dot" onClick="{{ pick1 }}" aria-label="Show review from Mikaela Reyes" aria-current="{{ q1Aria }}" style="width: {{ d1W }}; background: {{ d1 }}"></button><button type="button" class="sr-rp-dot" onClick="{{ pick2 }}" aria-label="Show review from Patricia Lim" aria-current="{{ q2Aria }}" style="width: {{ d2W }}; background: {{ d2 }}"></button></div>
     </div>
     <div aria-hidden="true" data-sr-nofx style="position:absolute; z-index:3; right:0; left:0; bottom:-1px; line-height:0; pointer-events:none;">
       <svg class="r-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" style="display:block; width:100%; height:clamp(38px,4.4vw,74px)"><path d="M0,120 Q720,0 1440,120 Z" fill="#ffffff"></path><path d="M0,120 Q720,0 1440,120" fill="none" stroke="#ffffff" stroke-width="6" stroke-opacity="0.85"></path><path d="M0,120 Q720,0 1440,120" fill="none" stroke="#b7d5f5" stroke-width="1.2" stroke-opacity="0.55" transform="translate(0,7)"></path></svg>
@@ -3036,7 +3036,6 @@ class Component extends DCLogic {
     { photo: "https://suree.b-cdn.net/testimonial/image%20(25).webp", name: "Danielle Ong", hi: "changed how I shop", place: "Makati", lot: "SR2531C", quote: "“I buy skincare for a living and I have never been able to trace a jar back to its own batch report. That alone changed how I shop.”" },
     { photo: "https://suree.b-cdn.net/testimonial/image%20(26).webp", name: "Mikaela Reyes", hi: "it has always matched", place: "Quezon City", lot: "SR2604A", quote: "“Ten weeks in, the texture on my cheeks finally settled. I check every lot code before I open a jar — it has always matched.”" },
     { photo: "https://suree.b-cdn.net/testimonial/image%20(27).webp", name: "Patricia Lim", hi: "no guessing", place: "Cebu City", lot: "SR2612B", quote: "“One capsule, one dose, no guessing. My dermatologist asked what I switched to.”" },
-    { photo: "https://suree.b-cdn.net/testimonial/image%20(29).webp", name: "Joanna Cruz", hi: "never pills under sunscreen", place: "Davao City", lot: "SR2588F", quote: "“The serum absorbs in seconds and never pills under sunscreen. Third jar and counting.”" },
   ];
 
   vidRef = (el) => { this.vidEl = el; };
@@ -3107,19 +3106,20 @@ class Component extends DCLogic {
   }
 
   goReview(i) {
-    this.setState({ review: (i + 4) % 4 });
+    const n = this.reviews.length;
+    this.setState({ review: ((i % n) + n) % n });
     this.startReviewTimer();
   }
 
   startReviewTimer() {
     clearInterval(this.reviewTimer);
     if (this.reviewsPaused) return;
-    this.reviewTimer = setInterval(() => this.setState((s) => ({ review: (s.review + 1) % 4 })), 6500);
+    this.reviewTimer = setInterval(() => this.setState((s) => ({ review: (s.review + 1) % this.reviews.length })), 6500);
   }
 
   reviewVals() {
     const r = this.state.review;
-    const n = 4;
+    const n = this.reviews.length;
     const TW = this.state.trackW || 1280;
     const longest = Math.max(...this.reviews.map((rv) => rv.quote.length));
     // A phone has no room to fan four cards side by side, so there the active
@@ -3221,7 +3221,7 @@ class Component extends DCLogic {
       pauseReviews: () => { this.reviewsPaused = true; clearInterval(this.reviewTimer); },
       resumeReviews: () => { this.reviewsPaused = false; this.startReviewTimer(); },
     };
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < n; i++) {
       out["q" + i] = r === i;
       out["d" + i] = r === i ? "#a8cdfb" : "rgba(157,191,230,0.3)";
       out["d" + i + "W"] = r === i ? "30px" : "22px";
