@@ -3105,8 +3105,16 @@ class Component extends DCLogic {
     }, true);
   }
 
+  /* The fan shows the active card and one either side. With only three
+     reviews nothing is left to park behind, so the card that wraps from one
+     edge to the other would sweep visibly across the middle. Running the
+     list twice gives it a hidden slot to travel through. */
+  reviewSlots() {
+    return this.reviews.length < 4 ? this.reviews.concat(this.reviews) : this.reviews;
+  }
+
   goReview(i) {
-    const n = this.reviews.length;
+    const n = this.reviewSlots().length;
     this.setState({ review: ((i % n) + n) % n });
     this.startReviewTimer();
   }
@@ -3114,12 +3122,13 @@ class Component extends DCLogic {
   startReviewTimer() {
     clearInterval(this.reviewTimer);
     if (this.reviewsPaused) return;
-    this.reviewTimer = setInterval(() => this.setState((s) => ({ review: (s.review + 1) % this.reviews.length })), 6500);
+    this.reviewTimer = setInterval(() => this.setState((s) => ({ review: (s.review + 1) % this.reviewSlots().length })), 6500);
   }
 
   reviewVals() {
     const r = this.state.review;
-    const n = this.reviews.length;
+    const n = this.reviewSlots().length;
+    const real = this.reviews.length;
     const TW = this.state.trackW || 1280;
     const longest = Math.max(...this.reviews.map((rv) => rv.quote.length));
     // A phone has no room to fan four cards side by side, so there the active
@@ -3173,7 +3182,7 @@ class Component extends DCLogic {
     // Four reviews cannot fan symmetrically with all four on show -- one side
     // always gets two. Keep one card either side of the active one and park the
     // fourth behind it, so the active card sits dead centre.
-    const slides = this.reviews.map((rv, i) => {
+    const slides = this.reviewSlots().map((rv, i) => {
       let off = ((i - r) % n + n) % n;
       if (off > n / 2) off -= n;
       const active = off === 0;
@@ -3221,12 +3230,14 @@ class Component extends DCLogic {
       pauseReviews: () => { this.reviewsPaused = true; clearInterval(this.reviewTimer); },
       resumeReviews: () => { this.reviewsPaused = false; this.startReviewTimer(); },
     };
-    for (let i = 0; i < n; i++) {
-      out["q" + i] = r === i;
-      out["d" + i] = r === i ? "#a8cdfb" : "rgba(157,191,230,0.3)";
-      out["d" + i + "W"] = r === i ? "30px" : "22px";
-      out["q" + i + "Aria"] = r === i ? "true" : "false";
-      out["pick" + i] = () => this.goReview(i);
+    // one bar per review, not per slot
+    const at = r % real;
+    for (let i = 0; i < real; i++) {
+      out["q" + i] = at === i;
+      out["d" + i] = at === i ? "#a8cdfb" : "rgba(157,191,230,0.3)";
+      out["d" + i + "W"] = at === i ? "30px" : "22px";
+      out["q" + i + "Aria"] = at === i ? "true" : "false";
+      out["pick" + i] = () => this.goReview(r - at + i);
     }
     return out;
   }
