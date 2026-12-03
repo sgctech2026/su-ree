@@ -281,6 +281,29 @@
   }
   @media (prefers-reduced-motion: reduce) { .sr-bagco:hover { transform: none !important; } }
 
+  /* nothing chosen yet, or the item was removed */
+  .sr-bag-empty {
+    flex-direction: column; align-items: center; text-align: center;
+    border-radius: 24px; background: #ffffff; border: 1px solid #e7f0fb;
+    box-shadow: 0 18px 44px -30px rgba(18,38,58,0.5);
+    padding: clamp(40px,6vw,64px) 24px;
+  }
+  .sr-bag-empty-ico {
+    display: flex; height: 64px; width: 64px; align-items: center; justify-content: center;
+    border-radius: 9999px; background: #eaf3fd; color: #2f85e0;
+  }
+  .sr-bag-empty-h {
+    margin: 18px 0 0; font-family: 'Jost',ui-sans-serif,sans-serif; font-size: 22px;
+    font-weight: 700; color: #12263a; letter-spacing: -0.4px;
+  }
+  .sr-bag-empty-p { margin: 8px 0 22px; max-width: 34ch; font-size: 14px; line-height: 1.6; color: #5f7a9c; }
+  .sr-bag-remove {
+    margin: 12px 0 0; align-self: flex-start; display: inline-flex; align-items: center; gap: 6px;
+    border: 0; background: none; padding: 4px 0; cursor: pointer;
+    font-family: inherit; font-size: 13px; font-weight: 500; color: #8295b4;
+    transition: color 200ms ease;
+  }
+  .sr-bag-remove:hover { color: #c43d5c; }
   .sr-bag2 {
     display: grid; grid-template-columns: minmax(0,0.92fr) minmax(0,1fr);
     gap: clamp(20px,3vw,40px); align-items: start;
@@ -510,19 +533,26 @@
 
     <div style="margin:0 auto; width:100%; max-width:1000px">
       <div>
-        <div class="sr-cart-head"><div><p class="sr-cart-eyebrow">YOUR BAG</p><h1 class="sr-cart-title">Your <em>cart</em></h1></div><span class="sr-bagcard-count">{{ cCount2 }}</span></div>
-      <div class="sr-bag2">
+        <div class="sr-cart-head"><div><p class="sr-cart-eyebrow">YOUR BAG</p><h1 class="sr-cart-title">Your <em>cart</em></h1></div><span class="sr-bagcard-count" style="display: {{ fullInline }}">{{ cCount2 }}</span></div>
+      <div class="sr-bag2" style="display: {{ fullShow }}">
         <div class="sr-bag2-shot"><img src="{{ cImg }}" alt="{{ cName }}" loading="lazy" decoding="async" /></div>
         <div class="sr-bag2-side">
           <span class="sr-bag-chip">{{ cChip }}</span>
           <div class="sr-bag2-top"><div style="min-width:0"><a class="sr-bag2-name" href="Shop.dc.html">{{ cName }}</a><p class="sr-bag2-sub">{{ cSub }}</p></div><div class="sr-bag2-prices"><span class="sr-bag2-price">{{ cLine }}</span><span class="sr-bag-was" aria-hidden="{{ cWasHide }}" style="display: {{ cWasShow }}">{{ cWas }}</span></div></div>
           <div class="sr-bag2-qtyrow"><div class="sr-bag-qty" role="group" aria-label="Quantity"><button type="button" onClick="{{ decQ }}" aria-label="One fewer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg></button><span class="sr-bag-n">{{ qty }}</span><button type="button" onClick="{{ incQ }}" aria-label="One more"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></button></div><span class="sr-bag2-savepill" aria-hidden="{{ saveHide }}" style="display: {{ saveShow }}">{{ cSave }}</span><span class="sr-bag2-unit">{{ cUnit }}</span></div>
+          <button type="button" class="sr-bag-remove" onClick="{{ clearBag }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M6 6l1 14h10l1-14"></path></svg>Remove</button>
           <div class="sr-sumrule" aria-hidden="true"></div>
           <div class="sr-bag2-rows"><div class="sr-sumrow"><span style="color:#5f7a9c">Subtotal</span><span style="color:#4e648a">{{ subtotal }}</span></div><div class="sr-sumrow"><span style="color:#5f7a9c">Shipping</span><span style="color:#4e648a">{{ shipLabel }}</span></div><div class="sr-sumrow"><span style="color:#5f7a9c">Bundle saving</span><span style="color:{{ saveFg }}">{{ saved }}</span></div><sc-if value="{{ showFreeShipHint }}" hint-placeholder-val="{{ false }}"><p style="margin:8px 0 0; font-size:12.5px; color:#3f7fc9; line-height:1.7">{{ freeShipHint }}</p></sc-if></div>
           <div class="sr-bag2-total"><span>Total</span><span>{{ total }}</span></div>
           <div class="sr-bag2-btns"><a class="sr-bagback" href="{{ backHref }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="m12 19-7-7 7-7"></path></svg>{{ backLabel }}</a><a class="sr-bagco" href="{{ coHref }}"><span aria-hidden="true" class="sr-bagco-sheen"></span><span style="position:relative">Proceed to checkout</span><span aria-hidden="true" style="position:relative; display:flex"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></a></div>
           <p class="sr-bagsecure"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> Secure checkout &middot; COD available</p>
         </div>
+      </div>
+      <div class="sr-bag-empty" style="display: {{ emptyShow }}">
+        <span class="sr-bag-empty-ico" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7z"></path><path d="M9 7a3 3 0 0 1 6 0"></path></svg></span>
+        <p class="sr-bag-empty-h">Your cart is empty</p>
+        <p class="sr-bag-empty-p">Pick a formula in the shop and it will wait for you here.</p>
+        <a class="sr-bagco" href="Shop.dc.html"><span aria-hidden="true" class="sr-bagco-sheen"></span><span style="position:relative">Shop su-ree</span><span aria-hidden="true" style="position:relative; display:flex"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></a>
       </div>
 
 
@@ -655,7 +685,7 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;freeShipMin&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:1500,&quot;min&quot;:0,&quot;max&quot;:10000,&quot;step&quot;:50,&quot;tsType&quot;:&quot;number | null&quot;,&quot;section&quot;:&quot;Store settings&quot;}}">
 class Component extends DCLogic {
-  state = { navOpen: false, navScrolled: false, prod: 0, qty: 1 };
+  state = { navOpen: false, navScrolled: false, prod: 0, qty: 1, empty: true };
 
   // the same table Shop sells from: tier 1, 2 and 3 of each product
   PRODUCTS = [
@@ -683,7 +713,9 @@ class Component extends DCLogic {
     const p = /[?&]p=([a-z]+)/.exec(q);
     const n = /[?&]q=([1-9])/.exec(q);
     const i = p ? this.PRODUCTS.findIndex((x) => x.key === p[1]) : -1;
-    if (i >= 0 || n) this.setState({ prod: i >= 0 ? i : 0, qty: n ? Number(n[1]) : 1 });
+    // the bag holds something only when the shop sent a product here;
+    // opened from the header with nothing chosen, it is empty
+    if (i >= 0) this.setState({ empty: false, prod: i, qty: n ? Number(n[1]) : 1 });
   }
 
   setupReveal(attempt = 0) {
@@ -818,6 +850,13 @@ class Component extends DCLogic {
       return {
         ...this.backVals(),
         ...this.navVals(), ...this.navToggleVals(),
+        fullShow: this.state.empty ? "none" : "grid",
+        fullInline: this.state.empty ? "none" : "inline-flex",
+        emptyShow: this.state.empty ? "flex" : "none",
+        clearBag: () => {
+          this.setState({ empty: true });
+          try { window.history.replaceState(null, "", window.location.pathname); } catch (e) { /* the bag still empties */ }
+        },
         cImg: p.img,
         cName: p.name,
         cLine: this.peso(sub),
