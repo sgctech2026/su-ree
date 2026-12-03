@@ -171,6 +171,9 @@
   }
 
   @media (max-width: 980px) {
+    /* one column: the photograph of the four of them opens the story,
+       rather than waiting at the end of nine paragraphs */
+    .sr-story-grid .sr-labshot { order: -1; }
     body { overflow-x: clip; }
     .r-2col, .r-foot { grid-template-columns: minmax(0, 1fr) !important; }
     .r-cols { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
