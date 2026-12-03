@@ -1305,7 +1305,9 @@
     font-size: 19px; font-weight: 600; color: #12263a; letter-spacing: -0.2px;
   }
   @media (max-width: 560px) {
-    .sr-hd-h1 { font-size: 36px !important; letter-spacing: -1px; }
+    /* three rows, as the reference sets it: the first line never breaks */
+    .sr-hd-h1 { font-size: min(32px, 8.5vw) !important; letter-spacing: -0.8px; text-wrap: wrap; }
+    .sr-hd-l1 { display: block; white-space: nowrap; }
     .sr-hd-lede { font-size: 14.5px; }
     .sr-hd-pills { gap: 8px; }
     .sr-hd-pill { font-size: 12px; padding: 7px 12px; gap: 6px; }
@@ -1830,7 +1832,7 @@
 
         <div class="sr-buycol" style="min-width:0">
           <p class="sr-hd-rate"><span class="sr-hd-stars" role="img" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span><a href="#reviews"><strong>5.0</strong> from 4 verified reviews</a></p>
-          <h1 class="sr-hd-h1">Fine lines, dull tone, rough texture? <span class="sr-hd-accent">Start with <span style="white-space:nowrap">su-ree.</span></span></h1>
+          <h1 class="sr-hd-h1"><span class="sr-hd-l1">Fine lines, dull tone,</span> rough texture? <span class="sr-hd-accent">Start with <span style="white-space:nowrap">su-ree.</span></span></h1>
           <p class="sr-hd-lede">PDRN and GHK-Cu, sealed one dose at a time. A capsule cream at night, a peptide serum in the morning. Changes in how skin looks can show within a few weeks.</p>
           <ul class="sr-hd-pills" role="list">
             <li class="sr-hd-pill"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5h10.5v9H3z"></path><path d="M13.5 10.5H17l3 3v3h-6.5z"></path><circle cx="7" cy="18" r="1.6"></circle><circle cx="17" cy="18" r="1.6"></circle></svg>{{ shipPill }}</li>
