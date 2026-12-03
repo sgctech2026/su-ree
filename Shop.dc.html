@@ -1309,8 +1309,10 @@
     .sr-hd-h1 { font-size: min(32px, 8.5vw) !important; letter-spacing: -0.8px; text-wrap: wrap; }
     .sr-hd-l1 { display: block; white-space: nowrap; }
     .sr-hd-lede { font-size: 14.5px; }
-    .sr-hd-pills { gap: 8px; }
-    .sr-hd-pill { font-size: 12px; padding: 7px 12px; gap: 6px; }
+    /* the three marks share one row on a phone */
+    .sr-hd-pills { gap: 6px; flex-wrap: nowrap; }
+    .sr-hd-pill { font-size: 12px; padding: 7px 11px; gap: 5px; }
+    .sr-hd-pill svg { width: 14px; height: 14px; }
     .sr-hd-step { margin-top: 26px !important; font-size: 17px; }
   }
 
@@ -1835,9 +1837,9 @@
           <h1 class="sr-hd-h1"><span class="sr-hd-l1">Fine lines, dull tone,</span> rough texture? <span class="sr-hd-accent">Start with <span style="white-space:nowrap">su-ree.</span></span></h1>
           <p class="sr-hd-lede">PDRN and GHK-Cu, sealed one dose at a time. A capsule cream at night, a peptide serum in the morning. Changes in how skin looks can show within a few weeks.</p>
           <ul class="sr-hd-pills" role="list">
-            <li class="sr-hd-pill"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5h10.5v9H3z"></path><path d="M13.5 10.5H17l3 3v3h-6.5z"></path><circle cx="7" cy="18" r="1.6"></circle><circle cx="17" cy="18" r="1.6"></circle></svg>{{ shipPill }}</li>
-            <li class="sr-hd-pill"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"></rect><circle cx="12" cy="12" r="2.6"></circle><path d="M6 9.5v5M18 9.5v5"></path></svg>Cash on delivery</li>
-            <li class="sr-hd-pill"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6z"></path><path d="m9 12 2.2 2.2L15.5 10"></path></svg>Dermatologist patch tested</li>
+            <li class="sr-hd-pill"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5h10.5v9H3z"></path><path d="M13.5 10.5H17l3 3v3h-6.5z"></path><circle cx="7" cy="18" r="1.6"></circle><circle cx="17" cy="18" r="1.6"></circle></svg>Free shipping</li>
+            <li class="sr-hd-pill"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"></rect><circle cx="12" cy="12" r="2.6"></circle><path d="M6 9.5v5M18 9.5v5"></path></svg><span class="sr-fm-long">Cash on delivery</span><span class="sr-fm-short">COD</span></li>
+            <li class="sr-hd-pill"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6z"></path><path d="m9 12 2.2 2.2L15.5 10"></path></svg><span class="sr-fm-long">Dermatologist patch tested</span><span class="sr-fm-short">Derm tested</span></li>
           </ul>
 
           <p class="sr-hd-step">Choose your formula</p>
@@ -3424,10 +3426,6 @@ class Component extends DCLogic {
       ...this.tellVals(),
       ...this.accVals(),
       ...this.faqVals(),
-      shipPill:
-        min === null || min === undefined || min === ""
-          ? "Free shipping"
-          : `Free shipping over ₱${Number(min).toLocaleString("en-PH")}`,
       shipLine:
         min === null || min === undefined || min === ""
           ? "Free nationwide shipping."
