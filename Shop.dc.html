@@ -320,33 +320,7 @@
   }
   @media (max-width: 560px) {
   }
-  .sr-shipbar { display: none; }
   @media (max-width: 560px) {
-    /* the head reads from the middle, as the reference draws it */
-    .sr-buycol > p:first-child, .sr-buycol h1, .sr-buycol > p:nth-of-type(2),
-    .sr-rating, .sr-shipbar { text-align: center; }
-    .sr-buycol > p:first-child {
-      display: flex; align-items: center; justify-content: center; gap: 12px;
-    }
-    .sr-buycol > p:first-child::before, .sr-buycol > p:first-child::after {
-      content: ""; display: block; height: 1px; width: 26px; background: #b9d4ee;
-    }
-    .sr-buycol h1 { font-size: 30px !important; }
-    .sr-buycol > p:nth-of-type(2) {
-      margin-left: auto !important; margin-right: auto !important;
-      font-size: 13px !important; line-height: 1.7 !important;
-    }
-    .sr-rating { justify-content: center; gap: 8px !important; font-size: 13px; }
-    .sr-rating > a { font-size: 12px !important; }
-    /* its own bar, not a sentence buried in the paragraph */
-    .sr-shipbar {
-      display: flex !important; align-items: center; justify-content: center; gap: 10px;
-      margin: 14px 0 0 !important; border-radius: 9999px; padding: 11px 16px;
-      background: rgba(231,243,255,0.85); border: 1px solid #dceafa;
-      font-size: 13px; color: #27456d;
-    }
-    .sr-shipbar-ico { display: flex; flex-shrink: 0; color: #2f85e0; }
-    .sr-shipbar strong { font-weight: 700; color: #1b3456; }
     /* the formula names keep their icons here */
     .sr-fm-b svg { display: inline-flex !important; width: 14px; height: 14px; }
     .sr-fm-b { gap: 5px; font-size: 10.5px; padding: 10px 4px; }
@@ -1299,6 +1273,45 @@
   }
   @media (prefers-reduced-motion: reduce) { .sr-tabpill { transition: none !important; } }
 
+  /* the head: rating, question, answer, then the reasons to trust it */
+  .sr-hd-rate {
+    margin: 0 !important; display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
+    font-family: 'Inter',ui-sans-serif,sans-serif; font-size: 14px; color: #5a6b86;
+  }
+  .sr-hd-stars { color: #f5a524; font-size: 16px; letter-spacing: 1.5px; line-height: 1; }
+  .sr-hd-rate a { color: inherit; text-decoration: none; }
+  .sr-hd-rate a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .sr-hd-rate strong { color: #12263a; font-weight: 500; }
+  .sr-hd-h1 {
+    margin: 14px 0 0 !important; font-family: 'Jost',ui-sans-serif,sans-serif;
+    font-weight: 700; color: #12263a; font-size: clamp(34px,4.2vw,54px);
+    line-height: 1.04; letter-spacing: -1.2px; text-wrap: balance;
+  }
+  .sr-hd-accent { display: block; color: #2f85e0; }
+  .sr-hd-lede {
+    margin: 18px 0 0 !important; max-width: 500px;
+    font-family: 'Inter',ui-sans-serif,sans-serif; font-size: 16px; line-height: 1.6; color: #5a6b86;
+  }
+  .sr-hd-pills { margin: 20px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+  .sr-hd-pill {
+    display: inline-flex; align-items: center; gap: 8px; border-radius: 9999px;
+    background: #eaf3fd; border: 1px solid #d7e6f8; padding: 8px 15px;
+    font-family: 'Inter',ui-sans-serif,sans-serif; font-size: 13px; font-weight: 500;
+    color: #1b3456; white-space: nowrap;
+  }
+  .sr-hd-pill svg { flex-shrink: 0; color: #2f85e0; }
+  .sr-hd-step {
+    margin: 30px 0 0 !important; font-family: 'Jost',ui-sans-serif,sans-serif;
+    font-size: 19px; font-weight: 600; color: #12263a; letter-spacing: -0.2px;
+  }
+  @media (max-width: 560px) {
+    .sr-hd-h1 { font-size: 36px !important; letter-spacing: -1px; }
+    .sr-hd-lede { font-size: 14.5px; }
+    .sr-hd-pills { gap: 8px; }
+    .sr-hd-pill { font-size: 12px; padding: 7px 12px; gap: 6px; }
+    .sr-hd-step { margin-top: 26px !important; font-size: 17px; }
+  }
+
   .sr-chips {
     margin-top: 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
   }
@@ -1816,19 +1829,16 @@
         </div>
 
         <div class="sr-buycol" style="min-width:0">
-          <p style="margin:0; font-family:'Jost',ui-sans-serif,sans-serif; font-size:11px; font-weight:500; color:#5f9ad8; letter-spacing:4.2px">THE SHOP</p>
-          <h1 style="margin:16px 0 0; font-family:'Jost',ui-sans-serif,sans-serif; font-weight:600; color:#1b3456; font-size:clamp(30px,3.9vw,50px); line-height:1.08; letter-spacing:-0.5px; text-wrap:balance"><span style="font-weight:700">Find Your Formula. </span><span style="font-weight:400; color:#6ba6e8">Shop <span style="white-space:nowrap">su-ree.</span></span></h1>
-          <p style="margin:16px 0 0; max-width:480px; font-size:14px; color:#44587c; line-height:1.8">Two formulas and one set. Every jar carries its own batch code you can check before you open it. {{ shipLine }}</p>
-          <p class="sr-rating" style="margin:14px 0 0; display:flex; align-items:center; flex-wrap:wrap; gap:10px">
-            <span style="font-family:'Jost',ui-sans-serif,sans-serif; font-size:14px; font-weight:700; color:#1b3456">Excellent</span>
-            <span aria-label="Rated 5 out of 5" style="display:inline-flex; gap:3px"><span aria-hidden="true" style="display:flex; height:22px; width:22px; align-items:center; justify-content:center; border-radius:3px; background:#00b67a"><svg width="13" height="13" viewBox="0 0 24 24" fill="#ffffff" stroke="none" aria-hidden="true"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3-5.8 3 1.1-6.5L2.6 9.4l6.5-.9z"></path></svg></span><span aria-hidden="true" style="display:flex; height:22px; width:22px; align-items:center; justify-content:center; border-radius:3px; background:#00b67a"><svg width="13" height="13" viewBox="0 0 24 24" fill="#ffffff" stroke="none" aria-hidden="true"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3-5.8 3 1.1-6.5L2.6 9.4l6.5-.9z"></path></svg></span><span aria-hidden="true" style="display:flex; height:22px; width:22px; align-items:center; justify-content:center; border-radius:3px; background:#00b67a"><svg width="13" height="13" viewBox="0 0 24 24" fill="#ffffff" stroke="none" aria-hidden="true"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3-5.8 3 1.1-6.5L2.6 9.4l6.5-.9z"></path></svg></span><span aria-hidden="true" style="display:flex; height:22px; width:22px; align-items:center; justify-content:center; border-radius:3px; background:#00b67a"><svg width="13" height="13" viewBox="0 0 24 24" fill="#ffffff" stroke="none" aria-hidden="true"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3-5.8 3 1.1-6.5L2.6 9.4l6.5-.9z"></path></svg></span><span aria-hidden="true" style="display:flex; height:22px; width:22px; align-items:center; justify-content:center; border-radius:3px; background:#00b67a"><svg width="13" height="13" viewBox="0 0 24 24" fill="#ffffff" stroke="none" aria-hidden="true"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3-5.8 3 1.1-6.5L2.6 9.4l6.5-.9z"></path></svg></span></span>
-            <a href="#reviews" style="font-size:13.5px; font-weight:600; color:#1b3456; text-decoration:underline; text-decoration-color:#00b67a; text-underline-offset:3px; text-decoration-thickness:2px; transition:color 200ms" style-hover="color:#00b67a">5.0 &middot; 4 verified reviews</a>
-          </p>
-          <p class="sr-shipbar"><span aria-hidden="true" class="sr-shipbar-ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5h10.5v9H3z"></path><path d="M13.5 10.5H17l3 3v3h-6.5z"></path><circle cx="7" cy="18" r="1.6"></circle><circle cx="17" cy="18" r="1.6"></circle></svg></span><span>{{ shipLine }}</span></p>
+          <p class="sr-hd-rate"><span class="sr-hd-stars" role="img" aria-label="Rated 5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span><a href="#reviews"><strong>5.0</strong> from 4 verified reviews</a></p>
+          <h1 class="sr-hd-h1">Fine lines, dull tone, rough texture? <span class="sr-hd-accent">Start with copper peptides.</span></h1>
+          <p class="sr-hd-lede">PDRN and GHK-Cu, sealed one dose at a time. A capsule cream at night, a peptide serum in the morning. Changes in how skin looks can show within a few weeks.</p>
+          <ul class="sr-hd-pills" role="list">
+            <li class="sr-hd-pill"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5h10.5v9H3z"></path><path d="M13.5 10.5H17l3 3v3h-6.5z"></path><circle cx="7" cy="18" r="1.6"></circle><circle cx="17" cy="18" r="1.6"></circle></svg>{{ shipPill }}</li>
+            <li class="sr-hd-pill"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"></rect><circle cx="12" cy="12" r="2.6"></circle><path d="M6 9.5v5M18 9.5v5"></path></svg>Cash on delivery</li>
+            <li class="sr-hd-pill"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6z"></path><path d="m9 12 2.2 2.2L15.5 10"></path></svg>Dermatologist patch tested</li>
+          </ul>
 
-          <div aria-hidden="true" style="margin:28px 0 26px; height:0.5px; width:100%; background:linear-gradient(90deg,#d7e6f8 0%,rgba(215,228,240,0) 100%)"></div>
-
-          <p style="margin:0; display:flex; align-items:center; gap:10px"><span aria-hidden="true" style="display:inline-flex; height:21px; width:21px; flex-shrink:0; align-items:center; justify-content:center; border-radius:9999px; background:#1b3456; color:#fff; font-family:'Jost',ui-sans-serif,sans-serif; font-size:11.5px; font-weight:600">1</span><span style="font-family:'Jost',ui-sans-serif,sans-serif; font-size:11px; font-weight:500; color:#44587c; letter-spacing:2.6px">PICK YOUR FORMULA</span></p>
+          <p class="sr-hd-step">Choose your formula</p>
           <div class="sr-fm" role="tablist" aria-label="Choose a formula">
             <button type="button" class="sr-fm-b" role="tab" onClick="{{ vPick0 }}" aria-selected="{{ vSel0 }}" style="background: {{ vBg0 }}; color: {{ vFg0 }}; box-shadow: {{ vSh0 }}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 8.4 12 4l8.8 4.4-8.8 4.4z"></path><path d="M3.2 8.4v7.2L12 20l8.8-4.4V8.4"></path><path d="M12 12.8V20"></path></svg><span class="sr-fm-long" style="white-space:nowrap">Capsule Cream</span><span class="sr-fm-short" style="white-space:nowrap">Cream</span></button>
             <button type="button" class="sr-fm-b" role="tab" onClick="{{ vPick1 }}" aria-selected="{{ vSel1 }}" style="background: {{ vBg1 }}; color: {{ vFg1 }}; box-shadow: {{ vSh1 }}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5S5 13 5 15a7 7 0 0 0 7 7z"></path></svg><span class="sr-fm-long" style="white-space:nowrap">GHK-Cu Serum</span><span class="sr-fm-short" style="white-space:nowrap">Serum</span></button>
@@ -1836,7 +1846,7 @@
           </div>
           <p class="sr-stockline" style="margin:12px 0 0; display: {{ stockShow }}; font-family:'Jost',ui-sans-serif,sans-serif; font-size:12.5px; font-weight:600; letter-spacing:0.2px; color: {{ stockFg }}">{{ stockLabel }}</p>
 
-          <p style="margin:30px 0 0; display:flex; align-items:center; gap:10px"><span aria-hidden="true" style="display:inline-flex; height:21px; width:21px; flex-shrink:0; align-items:center; justify-content:center; border-radius:9999px; background:#1b3456; color:#fff; font-family:'Jost',ui-sans-serif,sans-serif; font-size:11.5px; font-weight:600">2</span><span style="font-family:'Jost',ui-sans-serif,sans-serif; font-size:11px; font-weight:500; color:#44587c; letter-spacing:2.6px">CHOOSE YOUR SIZE</span></p>
+          <p class="sr-hd-step">Choose your size</p>
           <div class="sr-qtys" data-sr-one="{{ qtyOne }}" style="grid-template-columns: {{ qtyCols }}">
             <button type="button" class="sr-qty" onClick="{{ tPick0 }}" aria-pressed="{{ tSel0 }}" aria-hidden="{{ tGone0 }}" style="background: {{ tBg0 }}; border-color: {{ tBd0 }}; box-shadow: {{ tSh0 }}"><span class="sr-qty-radio" aria-hidden="true" style="border-color: {{ tDotBd0 }}"><span style="background: {{ tDot0 }}"></span></span><span class="sr-qty-flag" aria-hidden="{{ tFlagHide0 }}" style="display: {{ tFlagShow0 }}">{{ tFlag0 }}</span><span class="sr-qty-shots sr-n1"><span class="sr-qty-stack" style="display: {{ stackShow }}"><img src="{{ tShot }}" alt="" loading="lazy" decoding="async" /></span><span class="sr-qty-solo" style="display: {{ soloShow }}"><img src="{{ tShot }}" alt="" loading="lazy" decoding="async" /></span></span><span class="sr-qty-label">{{ tLabel0 }}</span><span class="sr-qty-sub">{{ tSupply0 }}</span><span class="sr-qty-price"><span style="color: {{ tPriceFg0 }}">{{ tPrice0 }}</span><span class="sr-qty-was" aria-hidden="{{ tWasHide0 }}" style="display: {{ tWasShow0 }}">{{ tWas0 }}</span></span></button>
             <button type="button" class="sr-qty" onClick="{{ tPick1 }}" aria-pressed="{{ tSel1 }}" aria-hidden="{{ tGone1 }}" style="background: {{ tBg1 }}; border-color: {{ tBd1 }}; box-shadow: {{ tSh1 }}"><span class="sr-qty-radio" aria-hidden="true" style="border-color: {{ tDotBd1 }}"><span style="background: {{ tDot1 }}"></span></span><span class="sr-qty-flag" aria-hidden="{{ tFlagHide1 }}" style="display: {{ tFlagShow1 }}">{{ tFlag1 }}</span><span class="sr-qty-shots sr-n2"><span class="sr-qty-stack" style="display: {{ stackShow }}"><img src="{{ tShot }}" alt="" loading="lazy" decoding="async" /><img src="{{ tShot }}" alt="" loading="lazy" decoding="async" /></span><span class="sr-qty-solo" style="display: {{ soloShow }}"><img src="{{ tShot }}" alt="" loading="lazy" decoding="async" /><span class="sr-qty-x">×2</span></span></span><span class="sr-qty-label">{{ tLabel1 }}</span><span class="sr-qty-sub">{{ tSupply1 }}</span><span class="sr-qty-price"><span style="color: {{ tPriceFg1 }}">{{ tPrice1 }}</span><span class="sr-qty-was" aria-hidden="{{ tWasHide1 }}" style="display: {{ tWasShow1 }}">{{ tWas1 }}</span></span></button>
@@ -1845,7 +1855,6 @@
 
           <div style="margin-top:22px">
             <a class="sr-buy" href="{{ bagHref }}"><span aria-hidden="true" style="display:inline-flex"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"></circle><circle cx="19" cy="21" r="1"></circle><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path></svg></span><span>{{ ctaLabel }}</span><span class="sr-buy-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></a>
-            <div class="sr-chips"><span class="sr-chip"><span aria-hidden="true" style="display:flex; flex-shrink:0; color:#e0609e"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.6"></rect><path d="M2.5 9.6h19"></path><path d="M6 14.6h3.4"></path></svg></span>COD Available</span><span class="sr-chip"><span aria-hidden="true" style="display:flex; flex-shrink:0; color:#e0609e"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v5.2a5 5 0 0 0 10 0V3"></path><path d="M5.2 3h3.2"></path><path d="M15.6 3h3.2"></path><path d="M12 13.2v2.4a4.2 4.2 0 0 0 8.4 0v-1.2"></path><circle cx="20.4" cy="12.6" r="1.9"></circle></svg></span>Dermatologist patch tested</span></div>
           </div>
 
           <div aria-hidden="true" style="margin:34px 0 22px; height:0.5px; width:100%; background:linear-gradient(90deg,#d7e6f8 0%,rgba(215,228,240,0) 100%)"></div>
@@ -3413,6 +3422,10 @@ class Component extends DCLogic {
       ...this.tellVals(),
       ...this.accVals(),
       ...this.faqVals(),
+      shipPill:
+        min === null || min === undefined || min === ""
+          ? "Free shipping"
+          : `Free shipping over ₱${Number(min).toLocaleString("en-PH")}`,
       shipLine:
         min === null || min === undefined || min === ""
           ? "Free nationwide shipping."
